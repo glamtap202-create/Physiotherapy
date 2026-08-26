@@ -252,13 +252,14 @@
 
 
         <!-- APPOINTMENT -->
-        <a
-            href="appointment.html"
-            class="appointment-btn"
-        >
-            Appointment
-            <span>→</span>
-        </a>
+   <a
+    href="appointment.html"
+    class="appointment-btn"
+    onclick="openWhatsApp(event)"
+>
+    Appointment
+    <span>→</span>
+</a>
 
 
         <!-- HAMBURGER -->
@@ -416,7 +417,7 @@
 <a
     href="appointment.html"
     class="appointment-btn"
-    onclick="window.open('https://wa.me/9718055556', '_blank');"
+    onclick="openWhatsApp(event)"
 >
     Appointment
     <span>→</span>
@@ -2128,7 +2129,18 @@ Your trusted destination for advanced physiotherapy, orthopedic rehabilitation, 
     window.location.href = url;
   }
 </script>
+<script>
+function openWhatsApp(event) {
+    event.preventDefault();
 
+    window.open(
+        "https://wa.me/919718055556?text=Hello%20Healing%20Vibes%20Clinic%2C%20I%20want%20to%20book%20an%20appointment.",
+        "_blank"
+    );
+
+    window.location.href = "appointment.html";
+}
+</script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const track = document.getElementById("clinicsTrack");
