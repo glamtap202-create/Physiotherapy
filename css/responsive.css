@@ -304,7 +304,7 @@
 .mobile-menu {
     display: none;
     position: fixed;
-    top: 108px; /* was 96px — matches the new mobile navbar height above */
+    top: 108px;
     left: 0;
     width: 100%;
     max-height: calc(100vh - 108px);
@@ -315,7 +315,6 @@
     border-top: 1px solid rgba(13, 115, 119, 0.12);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
-
 .mobile-menu.show { display: block; }
 
 .mobile-menu > a,

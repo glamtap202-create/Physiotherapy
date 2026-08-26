@@ -498,7 +498,7 @@ h1, h2, h3, h4, h5, h6, p {
    MOBILE MENU
 ========================================================= */
 
-.mobile-menu {
+/* .mobile-menu {
   display: none;
 
   position: absolute;
@@ -521,7 +521,7 @@ h1, h2, h3, h4, h5, h6, p {
 
 .mobile-menu.is-open {
   display: block;
-}
+} */
 
 .mobile-menu a {
   display: block;
@@ -1229,6 +1229,7 @@ body.menu-open {
   padding: 40px 36px;
 
   display: block;
+  text-align: center;   /* ⬅️ NAYA — content center karne ke liye */
 
   background: #ffffff;
   border-radius: 22px;
@@ -1269,7 +1270,7 @@ body.menu-open {
   width: 65px;
   height: 65px;
 
-  margin-bottom: 23px;
+  margin: 0 auto 23px;   /* ⬅️ UPDATED — 'margin-bottom: 23px' ki jagah, ab horizontally bhi center */
 
   display: flex;
   align-items: center;
@@ -1402,7 +1403,7 @@ body.menu-open {
     width: 58px;
     height: 58px;
 
-    margin-bottom: 18px;
+    margin: 0 auto 18px;   /* ⬅️ UPDATED — yahan bhi horizontally center */
 
     border-radius: 14px;
   }
@@ -1422,7 +1423,6 @@ body.menu-open {
     line-height: 1.5;
   }
 }
-
 /* =========================================================
    RECOVERY JOURNEY / PROCESS SECTION
    ========================================================= */
@@ -1839,29 +1839,6 @@ body.menu-open {
   text-align: center;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 992px) {
-  .specialities__grid {
-    max-width: 700px;
-    gap: 16px;
-  }
-
-  .spec-card__label {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 560px) {
-  .specialities__grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 420px;
-    gap: 14px;
-  }
-
-  .spec-card__label {
-    font-size: 0.85rem;
-  }
-}
 .spec-card-link {
     display: block;
     text-decoration: none;
@@ -1886,6 +1863,7 @@ body.menu-open {
     width: 100%;
     transition: transform 0.3s ease;
 }
+
 /* =========================================================
    VIEW ALL SERVICES BUTTON
 ========================================================= */
@@ -1941,21 +1919,154 @@ body.menu-open {
 }
 
 
-/* ===== MOBILE ===== */
+/* =========================================================
+   RESPONSIVE — FULLY STEPPED FOR ALL SCREEN SIZES
+   Desktop → Large Tablet → Small Tablet → Large Phone →
+   Standard Phone → Small Phone
+   ========================================================= */
 
+/* ---------- LARGE TABLET (≤ 992px) ---------- */
+@media (max-width: 992px) {
+
+  .specialities {
+    padding: 46px 0 50px;
+  }
+
+  .specialities__heading h1 {
+    font-size: 2.6rem;
+  }
+
+  .specialities__heading p {
+    font-size: 1.05rem;
+  }
+
+  .specialities__grid {
+    max-width: 700px;
+    gap: 16px;
+  }
+
+  .spec-card__label {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- SMALL TABLET / LARGE PHONE (≤ 768px) ---------- */
+@media (max-width: 768px) {
+
+  .specialities {
+    padding: 40px 0 44px;
+  }
+
+  .specialities__heading {
+    margin-bottom: 40px;
+    padding: 0 16px;
+  }
+
+  .specialities__heading h1 {
+    font-size: 2.1rem;
+  }
+
+  .specialities__heading p {
+    font-size: 0.98rem;
+  }
+
+  .specialities__grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 100%;
+    gap: 14px;
+    padding: 0 16px;
+  }
+
+  .spec-card__label {
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+}
+
+/* ---------- STANDARD PHONE (≤ 560px) ---------- */
 @media (max-width: 560px) {
 
-    .specialities__button {
-        margin-top: 32px;
-    }
+  .specialities__grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 420px;
+    gap: 14px;
+  }
 
-    .view-services-btn {
-        width: auto;
-        min-width: 190px;
-        padding: 12px 22px;
-        font-size: 14px;
-    }
+  .spec-card__label {
+    font-size: 0.85rem;
+  }
 
+  .specialities__button {
+    margin-top: 32px;
+  }
+
+  .view-services-btn {
+    width: auto;
+    min-width: 190px;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- SMALL PHONE (≤ 420px) ---------- */
+@media (max-width: 420px) {
+
+  .specialities {
+    padding: 32px 0 36px;
+  }
+
+  .specialities__heading {
+    margin-bottom: 30px;
+    padding: 0 14px;
+  }
+
+  .specialities__heading h1 {
+    font-size: 1.7rem;
+  }
+
+  .specialities__heading p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .specialities__grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .spec-card__label {
+    font-size: 0.78rem;
+    margin-top: 8px;
+  }
+}
+
+/* ---------- EXTRA SMALL PHONE (≤ 360px) ---------- */
+@media (max-width: 360px) {
+
+  .specialities__heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .specialities__heading p {
+    font-size: 0.85rem;
+  }
+
+  .specialities__grid {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .spec-card__label {
+    font-size: 0.72rem;
+  }
+
+  .view-services-btn {
+    min-width: 160px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
 }
 /* =========================================================
    EXPERTS SECTION
@@ -2792,12 +2903,11 @@ body.menu-open {
   }
 }
 /* FAQ+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++   */
-
   * { box-sizing: border-box; margin:0; padding:0; }
   body { font-family: 'Poppins', Arial, sans-serif; background:#fff; }
 
   .faq-section {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 60px 20px;
     text-align: center;
@@ -2815,12 +2925,20 @@ body.menu-open {
     margin-bottom: 40px;
   }
 
+  /* ===== NAYA: 2-column grid layout, 5-5 ===== */
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+    text-align: left;
+  }
+
   .faq-item {
     border: 1px solid #ddd;
     border-radius: 10px;
-    margin-bottom: 20px;
     text-align: left;
     overflow: hidden;
+    margin-bottom: 0;   /* grid gap ab spacing sambhalega */
   }
 
   .faq-question {
@@ -2870,157 +2988,24 @@ body.menu-open {
     transform: rotate(90deg);
   }
 
-/* =========================
-   CITY BUTTONS
-========================= */
+  /* ===== RESPONSIVE: chhote screens pe 1 column ===== */
+  @media (max-width: 768px) {
+    .faq-list {
+      grid-template-columns: 1fr;
+    }
 
-.city-links {
-    width: 100%;
-    background: #e7f1ef;
+    .faq-section h1 {
+      font-size: 32px;
+    }
 
-    padding: 38px 0;
+    .faq-question {
+      padding: 20px 22px;
+    }
 
-    display: flex;
-    align-items: center;
-    gap: 40px;
-
-    overflow-x: auto;
-
-    box-sizing: border-box;
-
-    scrollbar-width: none;
-}
-
-.city-links::-webkit-scrollbar {
-    display: none;
-}
-
-
-/* BUTTON */
-
-.city-btn {
-    position: relative;
-
-    flex-shrink: 0;
-
-    min-width: 185px;
-    min-height: 78px;
-
-    padding: 10px 12px 10px 24px;
-
-    background: #ffffff;
-
-    border-radius: 50px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    color: #123f3c;
-    text-decoration: none;
-
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.15;
-
-    overflow: hidden;
-
-    box-sizing: border-box;
-
-    transition: color 0.4s ease;
-}
-
-
-/* BACKGROUND FILL */
-
-.city-btn::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 0%;
-    height: 100%;
-
-    background: #6fada3;
-
-    z-index: 0;
-
-    transition: width 0.45s ease;
-}
-
-
-/* HOVER / ACTIVE */
-
-.city-btn:hover::before,
-.city-btn.active::before {
-    width: 100%;
-}
-
-
-/* TEXT */
-
-.city-btn span:first-child {
-    position: relative;
-    z-index: 2;
-}
-
-
-/* ACTIVE TEXT */
-
-.city-btn:hover,
-.city-btn.active {
-    color: #ffffff;
-}
-
-
-/* ARROW */
-
-.city-arrow {
-    position: relative;
-    z-index: 2;
-
-    flex-shrink: 0;
-
-    width: 44px;
-    height: 44px;
-
-    border-radius: 50%;
-
-    background: #083b39;
-    color: #ffffff;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 27px;
-    font-weight: 300;
-
-    transition: all 0.3s ease;
-}
-
-
-/* ARROW HOVER */
-
-.city-btn:hover .city-arrow,
-.city-btn.active .city-arrow {
-    background: #083b39;
-    transform: translateX(3px);
-}
-
-
-
-
-
-
-
-
-
+    .faq-question h3 {
+      font-size: 17px;
+    }
+  }
 
 
 /* =========================================================
@@ -4543,4 +4528,151 @@ body.menu-open {
         font-size: 10px !important;
     }
 
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+  width: 100%;
+  background: var(--forest-dark, #0a2e2e);
+  color: #cfe8e0;
+  padding: 60px 20px 0;
+}
+
+.footer .container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- BRAND COLUMN ---------- */
+.footer-brand img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #b8cbc7;
+  max-width: 280px;
+}
+
+/* ---------- LINK COLUMNS ---------- */
+.footer-column h3 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-column a,
+.footer-column p {
+  display: block;
+  color: #b8cbc7;
+  font-size: 14px;
+  line-height: 1.8;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ---------- FOOTER BOTTOM ---------- */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0;
+  font-size: 13px;
+  color: #9fb8b2;
+}
+
+.footer-bottom div {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom a {
+  color: #9fb8b2;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   FOOTER — RESPONSIVE
+   ========================================================= */
+
+/* TABLET */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .footer {
+    padding: 45px 18px 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 35px;
+  }
+
+  .footer-brand img {
+    width: 130px;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 20px 0 24px;
+  }
+
+  .footer-bottom div {
+    gap: 16px;
+  }
 }
