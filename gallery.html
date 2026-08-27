@@ -10,7 +10,7 @@
    <title>FAQ - Healing Vibes Clinic</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/about.css">
-<link rel="stylesheet" href="css/gallery.css">   
+<link rel="stylesheet" href="css/gallery-v2.css">   
 <link rel="stylesheet" href="css/responsive.css"> 
 <link rel="stylesheet" href="css/service-navbar.css?v=20260821">
 <style>
@@ -61,7 +61,7 @@
     <div class="topbar__left">
 
         <a
-            href="tel:+918750355566"
+            href="tel:+9197180 55556"
             class="topbar__link"
         >
             <span class="icon icon-call"></span>
@@ -75,7 +75,7 @@
     <div class="topbar__center">
 
         <a
-            href="https://wa.me/918750355566"
+            href="https://wa.me/9718055556"
             class="topbar__link topbar__link--whatsapp"
             target="_blank"
             rel="noopener noreferrer"
@@ -90,19 +90,19 @@
     <!-- RIGHT: SOCIAL MEDIA -->
     <div class="topbar__right">
 
-        <!-- FACEBOOK -->
-        <a
-            href="https://www.facebook.com/DrAnkurGoyalOrtho"
-            aria-label="Facebook"
-            class="social-icon"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <span class="icon icon-fb"></span>
-        </a>
+       <!-- FACEBOOK -->
+<a
+    href="https://www.facebook.com/profile.php?id=61593366832343"
+    aria-label="Facebook"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    <span class="icon icon-fb"></span>
+</a>
 
 
-        <!-- LINKEDIN -->
+        <!-- LINKEDIN
         <a
             href="https://www.linkedin.com/in/healing-vibes-clinic-b089b2235/"
             aria-label="LinkedIn"
@@ -111,24 +111,24 @@
             rel="noopener noreferrer"
         >
             <span class="icon icon-li"></span>
-        </a>
+        </a> -->
 
 
         <!-- INSTAGRAM -->
-        <a
-            href="https://www.instagram.com/healingvibesclinic/"
-            aria-label="Instagram"
-            class="social-icon"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <span class="icon icon-ig"></span>
-        </a>
+<a
+    href="https://www.instagram.com/healingvibesphysiocenter/?hl=en"
+    aria-label="Instagram"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    <span class="icon icon-ig"></span>
+</a>
 
 
         <!-- YOUTUBE -->
         <a
-            href="https://www.youtube.com/@HealingVibesClinic"
+            href="https://www.youtube.com/@HealingVibesPhysio"
             aria-label="YouTube"
             class="social-icon"
             target="_blank"
@@ -136,11 +136,9 @@
         >
             <span class="icon icon-youtube"></span>
         </a>
-
     </div>
 
 </div>
-
 
 <!-- =====================================================
      NAVBAR
@@ -302,13 +300,14 @@
 
         <!-- APPOINTMENT -->
 
-        <a href="appointment.html" class="appointment-btn">
-
-            Appointment
-
-            <span>→</span>
-
-        </a>
+         <a
+    href="appointment.html"
+    class="appointment-btn"
+    onclick="openWhatsApp(event)"
+>
+    Appointment
+    <span>→</span>
+</a>
 
     </div>
 
@@ -342,7 +341,14 @@
     </div>
     <a href="gallery.html">Gallery</a>
     <a href="contact.html">Contact Us</a>
-    <a href="appointment.html" class="mobile-appointment">Book Appointment</a>
+     <a
+    href="appointment.html"
+    class="appointment-btn"
+    onclick="openWhatsApp(event)"
+>
+   Booking Appointment
+    <span>→</span>
+</a>
 </div>
 
 
@@ -350,30 +356,66 @@
 <!-- =====================================================
      HERO
 ===================================================== -->
+<!-- =====================================================
+     GALLERY HERO SLIDER
+===================================================== -->
 
 <section class="gallery-hero">
 
+    <!-- SLIDES -->
+    <div class="gallery-slider">
+
+        <!-- SLIDE 1 -->
+        <div class="gallery-slide active">
+            <img
+                src="https://i.pinimg.com/1200x/85/85/b9/8585b9814528f65c458d711f6a51cfd5.jpg"
+                alt="Healing Vibes Clinic Physiotherapy"
+            >
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="gallery-slide">
+            <img
+                src="https://i.pinimg.com/1200x/26/9b/2f/269b2f9a242f6a57086d99bdbc6aba26.jpg"
+                alt="Physiotherapy treatment at Healing Vibes Clinic"
+            >
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="gallery-slide">
+            <img
+                src="https://i.pinimg.com/736x/7d/67/5a/7d675aa9ebdd870ada0f626a9a03bff2.jpg"
+                alt="Healing Vibes Physiotherapy Centre"
+            >
+        </div>
+
+    </div>
+
+    <!-- DARK OVERLAY -->
     <div class="gallery-hero-overlay"></div>
 
+    <!-- CONTENT -->
     <div class="gallery-hero-content">
-
-        <!-- <span class="hero-label">
-            HEALING VIBES CLINIC
-        </span> -->
 
         <h1>
             Our <span>Gallery</span>
         </h1>
 
         <p>
-            Take a look inside our clinic, treatment spaces
-            and the care we provide at Healing Vibes Clinic.
+            Take a look inside our physio, treatment spaces
+            and the care we provide at Healing Vibes Physio.
         </p>
 
     </div>
 
-</section>
+    <!-- DOTS -->
+    <div class="gallery-slider-dots">
+        <button class="gallery-dot active" data-slide="0"></button>
+        <button class="gallery-dot" data-slide="1"></button>
+        <button class="gallery-dot" data-slide="2"></button>
+    </div>
 
+</section>
 
 
 <!-- =====================================================
@@ -385,7 +427,7 @@
     <div class="section-container">
 
         <span class="section-label">
-            OUR CLINIC
+            OUR PHYSIO
         </span>
 
         <h2>
@@ -394,7 +436,7 @@
         </h2>
 
         <p>
-            Explore our clinic environment, physiotherapy
+            Explore our physio environment, physiotherapy
             sessions and treatment spaces designed to make
             every step of your recovery comfortable and
             effective.
@@ -430,7 +472,7 @@
                 class="filter-btn"
                 data-filter="clinic"
             >
-                Clinic
+                physio
             </button>
 
             <button
@@ -464,18 +506,18 @@
             >
 
                 <img
-                    src="images/bannerA.png"
+                    src="https://i.pinimg.com/1200x/3e/3b/e8/3e3be82a6288db48e17a29afb3114645.jpg"
                     alt="Healing Vibes Clinic"
                 >
 
                 <div class="gallery-overlay">
 
                     <span>
-                        Clinic
+                        physio
                     </span>
 
                     <h3>
-                        Healing Vibes Clinic
+                        Healing Vibes Physio
                     </h3>
 
                     <button class="view-btn">
@@ -495,7 +537,7 @@
             >
 
                 <img
-                    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=85"
+                    src="https://i.pinimg.com/736x/5d/66/9e/5d669e54d5eaf939dd0ba1a55fe0abab.jpg"
                     alt="Physiotherapy Treatment"
                 >
 
@@ -526,7 +568,7 @@
             >
 
                 <img
-                    src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=85"
+                    src="https://i.pinimg.com/736x/54/5c/55/545c55185f4991998250e85f76de743d.jpg"
                     alt="Manual Therapy"
                 >
 
@@ -557,18 +599,18 @@
             >
 
                 <img
-                    src="images/8.webp"
+                    src="https://i.pinimg.com/1200x/67/ca/fa/67cafa557788a7152cf08e3a0925f89f.jpg"
                     alt="Healing Vibes Clinic"
                 >
 
                 <div class="gallery-overlay">
 
                     <span>
-                        Clinic
+                        Physio
                     </span>
 
                     <h3>
-                        Our Clinic
+                        Our Physio
                     </h3>
 
                     <button class="view-btn">
@@ -719,7 +761,7 @@
                 <div class="gallery-overlay">
 
                     <span>
-                        Clinic
+                        Physio
                     </span>
 
                     <h3>
@@ -767,15 +809,16 @@
             </p>
 
         </div>
+  <a
+    href="appointment.html"
+    class="appointment-btn"
+    onclick="openWhatsApp(event)"
+>
+   Book An Appointment
+    <span>→</span>
+</a>
 
-
-        <a href="appointment.html" class="cta-btn">
-
-            Book An Appointment
-
-            <span>→</span>
-
-        </a>
+        
 
     </div>
 
@@ -876,19 +919,19 @@
                     </h3>
 
                     <p>
-                        Healing Vibes Clinic
+                        Healing Vibes Physio
                     </p>
 
                     <p>
-                        India
+                       C-14, Block C, Geetanjali Enclave, Malviya Nagar, New Delhi,  110017 India
                     </p>
 
-                    <a href="tel:+918750355566">
-                        +91 - 8750355566
+                    <a href="tel:+9197180 55556">
+                        +91 - 9718055556
                     </a>
 
-                    <a href="mailto:Healingvibesclinic2018@gmail.com">
-                        Healingvibesclinic2018@gmail.com
+                    <a href="mailto:healingvibesphysio@gmail.com">
+                        healingvibesphysio@gmail.com
                     </a>
 
                 </div>
@@ -899,7 +942,7 @@
             <div class="footer-bottom">
 
                 <p>
-                    © 2026 Healing Vibes Clinic. All rights reserved.
+                    © 2026 Healing Vibes Physio. All rights reserved.
                 </p>
 
                 <div>
@@ -921,7 +964,50 @@
     </footer>
 
 
+<!-- =====================================================
+     LIGHTBOX
+===================================================== -->
 
+<div class="lightbox" id="lightbox">
+
+    <!-- CLOSE -->
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close"
+        type="button"
+    >
+        ×
+    </button>
+
+    <!-- PREVIOUS -->
+    <button
+        class="lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous"
+        type="button"
+    >
+        ‹
+    </button>
+
+    <!-- IMAGE -->
+    <img
+        src=""
+        alt="Gallery Preview"
+        id="lightboxImage"
+    >
+
+    <!-- NEXT -->
+    <button
+        class="lightbox-next"
+        id="lightboxNext"
+        aria-label="Next"
+        type="button"
+    >
+        ›
+    </button>
+
+</div>
 <!-- =====================================================
      LIGHTBOX
 ===================================================== -->
@@ -959,9 +1045,21 @@
     </button>
 
 </div> -->
+<script src="js/gallery.js"></script>
 
 
+<script>
+function openWhatsApp(event) {
+    event.preventDefault();
 
+    window.open(
+        "https://wa.me/919718055556?text=Hello%20Healing%20Vibes%20Clinic%2C%20I%20want%20to%20book%20an%20appointment.",
+        "_blank"
+    );
+
+    window.location.href = "appointment.html";
+}
+</script>
 <!-- =====================================================
      JAVASCRIPT
 ===================================================== -->

@@ -13,91 +13,426 @@
 
 
 /* =========================================
-   ABOUT HERO
+   ABOUT HERO SLIDER
 ========================================= */
 
 .about-hero {
-    min-height: 560px;
     position: relative;
+
+    width: 100%;
+
+    min-height: 560px;
+
     display: flex;
     align-items: center;
+
     overflow: hidden;
+
+    background: #123f3d;
+}
+
+
+/* =========================================
+   SLIDER
+========================================= */
+
+.about-slider {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   SLIDE
+========================================= */
+
+.about-slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.about-slide.active {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* =========================================
+   SLIDE IMAGE
+========================================= */
+
+.about-slide img {
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    /*
+       Banner ko full hero cover karega.
+    */
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.about-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
 
     background:
         linear-gradient(
             90deg,
-            rgba(4, 49, 53, 0.88),
-            rgba(4, 49, 53, 0.52),
-            rgba(4, 49, 53, 0.10)
-        ),
-        url("../images/about.png") center/cover no-repeat;
+            rgba(4, 49, 53, 0.88) 0%,
+            rgba(4, 49, 53, 0.62) 45%,
+            rgba(4, 49, 53, 0.18) 100%
+        );
 }
 
+
+/* =========================================
+   CONTENT
+========================================= */
+
 .about-hero-content {
-    width: min(1200px, 90%);
-    margin: auto;
     position: relative;
-    z-index: 2;
-    color: white;
+
+    z-index: 3;
+
+    width: min(1200px, 90%);
+
+    margin: auto;
+
+    color: #ffffff;
 }
+
+
+/* =========================================
+   TAG
+========================================= */
 
 .about-tag {
     display: inline-block;
+
     padding: 9px 18px;
-    border: 1px solid rgba(255,255,255,.5);
+
+    border: 1px solid rgba(255,255,255,0.5);
+
     border-radius: 50px;
+
     font-size: 13px;
+
     font-weight: 700;
+
     letter-spacing: 1.8px;
+
     margin-bottom: 22px;
 }
 
+
+/* =========================================
+   HEADING
+========================================= */
+
 .about-hero h1 {
     max-width: 700px;
-    font-size: clamp(42px, 5vw, 72px);
-    line-height: 1.08;
+
     margin: 0 0 22px;
-    font-weight: 800;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(42px, 5vw, 72px);
+
+    line-height: 1.08;
+
+    font-weight: 700;
 }
+
 
 .about-hero h1 span {
     display: block;
+
     color: #54d4d1;
 }
 
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
 .about-hero p {
     max-width: 650px;
+
+    margin: 0 0 32px;
+
     font-size: 18px;
+
     line-height: 1.7;
-    margin-bottom: 32px;
+
+    color: rgba(255,255,255,0.92);
 }
 
-.about-hero-btn {
+
+/* =========================================
+   APPOINTMENT BUTTON
+========================================= */
+
+.about-hero .appointment-btn {
     display: inline-flex;
+
     align-items: center;
-    gap: 22px;
-    padding: 7px 9px 7px 24px;
-    border-radius: 50px;
-    background: white;
-    color: var(--about-teal);
-    text-decoration: none;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    background: #0d7377;
+
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
     font-weight: 700;
-    transition: .3s ease;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
 }
 
-.about-hero-btn span {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--about-teal);
-    color: white;
-    font-size: 20px;
-}
 
-.about-hero-btn:hover {
+.about-hero .appointment-btn:hover {
+    background: #14a8a3;
+
     transform: translateY(-3px);
+}
+
+
+.about-hero .appointment-btn span {
+    font-size: 18px;
+}
+
+
+/* =========================================
+   SLIDER DOTS
+========================================= */
+
+.about-slider-dots {
+    position: absolute;
+
+    z-index: 5;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+.about-dot {
+    width: 10px;
+
+    height: 10px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.5);
+
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.about-dot.active {
+    width: 30px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-hero {
+        min-height: 500px;
+    }
+
+    .about-hero-content {
+        width: 88%;
+    }
+
+    .about-hero h1 {
+        max-width: 620px;
+
+        font-size: clamp(40px, 7vw, 60px);
+    }
+
+    .about-hero p {
+        max-width: 560px;
+
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .about-hero {
+        min-height: 520px;
+
+        align-items: center;
+    }
+
+
+    .about-slide img {
+        object-position: center;
+    }
+
+
+    /*
+       Mobile overlay slightly darker
+       for readable text
+    */
+
+    .about-hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(4, 49, 53, 0.84),
+                rgba(4, 49, 53, 0.52)
+            );
+    }
+
+
+    .about-hero-content {
+        width: 88%;
+
+        padding: 50px 0 55px;
+    }
+
+
+    .about-tag {
+        padding: 7px 13px;
+
+        font-size: 10px;
+
+        letter-spacing: 1.3px;
+
+        margin-bottom: 18px;
+    }
+
+
+    .about-hero h1 {
+        max-width: 100%;
+
+        font-size: clamp(34px, 10vw, 48px);
+
+        line-height: 1.12;
+
+        margin-bottom: 16px;
+    }
+
+
+    .about-hero p {
+        max-width: 100%;
+
+        font-size: 14px;
+
+        line-height: 1.65;
+
+        margin-bottom: 24px;
+    }
+
+
+    .about-hero .appointment-btn {
+        padding: 11px 17px;
+
+        font-size: 13px;
+    }
+
+
+    .about-slider-dots {
+        bottom: 18px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+    .about-hero {
+        min-height: 500px;
+    }
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-hero p {
+        font-size: 13px;
+    }
+
 }
 
 
@@ -885,4 +1220,203 @@
         gap: 10px;
     }
 
+}
+
+
+
+
+@media (max-width: 850px) {
+
+    /* Mobile menu closed */
+    .mobile-menu {
+        display: none !important;
+        position: absolute;
+        top: 96px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: #ffffff;
+        z-index: 9999;
+        padding: 15px 20px 25px;
+        box-sizing: border-box;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .mobile-menu.show {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .mobile-menu > a {
+        display: flex !important;
+        width: 100%;
+        padding: 14px 5px;
+        margin: 0;
+        color: #183a36 !important;
+        background: transparent !important;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        box-sizing: border-box;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .mobile-menu > a:hover {
+        color: #3c9b8a !important;
+    }
+
+    .mobile-services-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 14px 5px;
+        margin: 0;
+        border: 0;
+        outline: none;
+        background: transparent !important;
+        color: #183a36 !important;
+        font-size: 16px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .mobile-services {
+        display: none;
+        width: 100%;
+        padding: 5px 0 5px 15px;
+        box-sizing: border-box;
+    }
+
+    .mobile-services.show {
+        display: block !important;
+    }
+
+    .mobile-services a {
+        display: block !important;
+        width: 100%;
+        padding: 10px 5px;
+        color: #52615e !important;
+        text-decoration: none;
+        font-size: 14px;
+        line-height: 1.4;
+        box-sizing: border-box;
+    }
+
+    .mobile-services a:hover {
+        color: #3c9b8a !important;
+    }
+
+    .mobile-menu .appointment-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 15px 0 0;
+        padding: 12px 18px;
+        box-sizing: border-box;
+        font-size: 14px !important;
+    }
+
+}
+
+/* =========================================================
+   NAVBAR TOP ROW ALIGNMENT FIX
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .navbar .nav-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .navbar .brand,
+  .navbar .brand-logo,
+  .navbar .menu-toggle {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  .navbar > .nav-wrapper > .appointment-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    height: 38px !important;
+    box-sizing: border-box !important;
+  }
+
+}
+
+/* =========================================================
+   FINAL FIX: Appointment button navbar alignment (mobile)
+   Isse pehle kisi bhi file (navbar.css etc.) ka position/
+   margin/top rule ho, yeh usse override karega.
+========================================================= */
+
+@media (max-width: 850px) {
+
+  header.navbar .container.nav-wrapper,
+  header.navbar .nav-wrapper {
+   position: relative !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  header.navbar .nav-wrapper .brand,
+  header.navbar .nav-wrapper .menu-toggle,
+  header.navbar .nav-wrapper > a.appointment-btn {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    align-self: center !important;
+    float: none !important;
+  }
+
+  header.navbar .nav-wrapper > a.appointment-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    line-height: normal !important;
+    height: auto !important;
+    white-space: nowrap !important;
+  }
+
+}
+#mobileMenu.mobile-menu {
+    display: none;
+}
+
+#mobileMenu.mobile-menu.show {
+    display: block !important;
+    position: fixed !important;
+    top: 96px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 999999 !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 15px 5% !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
 }

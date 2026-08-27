@@ -54,12 +54,6 @@ img {
     margin: auto;
 }
 
-/* FIX: ".container" was used in the footer markup but was never
-   defined anywhere in this stylesheet, so the footer had no
-   max-width and stretched edge-to-edge instead of staying
-   centered/contained like every other section. Adding it here
-   (same rule as .section-container) fixes that without having
-   to touch every page's HTML. */
 .container {
     width: min(1180px, 90%);
     margin: auto;
@@ -114,10 +108,17 @@ img {
 .navbar {
     position: relative;
     z-index: 1000;
-
     background: #ffffff;
-
     border-bottom: 1px solid #eeeeee;
+}
+
+/* FIX: hide the mobile dropdown menu on desktop widths.
+   Without this base rule, #mobileMenu had no default
+   "display" set outside the 850px media query, so it
+   rendered as a normal block and showed up as a second
+   navbar on desktop screens. */
+#mobileMenu.mobile-menu {
+    display: none;
 }
 
 .nav-wrapper {
@@ -315,79 +316,313 @@ img {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-
 /* =====================================================
-   HERO
+   GALLERY HERO SLIDER
+   FIX: teeno banners ab HAR screen size par ek jaisa
+   (uniform) dikhenge. object-fit: cover use kiya hai
+   taaki image poora box fill kare, aur ek fixed/clamp
+   height rakhi hai (aspect-ratio ki jagah) taaki fullscreen
+   / wide monitors par banner bahut chapta (short) na ho
+   aur crop balanced rahe.
 ===================================================== */
 
 .gallery-hero {
-    min-height: 460px;
-
     position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #eef5f3;
 
-    display: flex;
-    align-items: center;
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.68),
-            rgba(183, 190, 188, 0.68)
-        ),
-        url("../images/homeban.png") center / cover no-repeat;
+    /* FIX: aspect-ratio hata kar clamp() height di —
+       fullscreen/wide screens par banner bahut chapta
+       nahi hoga, aur chhoti screens par bhi thik rahega */
+    height: clamp(420px, 55vw, 620px);
 }
+
+
+/* =====================================================
+   SLIDER
+===================================================== */
+
+.gallery-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =====================================================
+   SLIDE
+===================================================== */
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.gallery-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    /* FIX: cover = image dono side poori fill karegi,
+       koi grey/empty gap nahi rahega left-right par.
+       Teeno banners iss se ek jaisa (uniform) dikhenge. */
+    object-fit: cover;
+
+    /* Subject center mein rakhne ki koshish;
+       agar kisi specific slide ka subject side mein ho
+       to niche per-slide override diya hai */
+    object-position: center;
+
+    background: #eef5f3;
+}
+
+/* OPTIONAL: agar kisi individual slide ka main subject
+   left/right mein hai (center mein nahi), to us slide ka
+   object-position yahan se adjust kar sakte ho.
+   Example (uncomment aur zaroorat ke hisaab se badlo):
+*/
+/*
+.gallery-slide:nth-child(1) img { object-position: center 30%; }
+.gallery-slide:nth-child(2) img { object-position: center 40%; }
+.gallery-slide:nth-child(3) img { object-position: center 35%; }
+*/
+
+
+/* =====================================================
+   OVERLAY
+===================================================== */
 
 .gallery-hero-overlay {
     position: absolute;
     inset: 0;
+
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.20)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.30)
+        );
 }
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
 
 .gallery-hero-content {
     position: relative;
 
+    z-index: 3;
+
     width: min(900px, 90%);
 
     margin: auto;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
 
     text-align: center;
 
     color: #ffffff;
 }
 
-.hero-label {
-    display: inline-block;
 
-    margin-bottom: 18px;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
+/* =====================================================
+   HEADING
+===================================================== */
 
 .gallery-hero h1 {
+    margin: 0 0 20px;
+
     font-family: "Playfair Display", serif;
 
     font-size: clamp(48px, 7vw, 82px);
 
     line-height: 1.1;
 
-    margin-bottom: 20px;
+    font-weight: 600;
 }
 
 .gallery-hero h1 span {
-    color:#0d7377;
+    color: #0d7377;
 }
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
 
 .gallery-hero p {
     max-width: 650px;
 
-    margin: auto;
+    margin: 0;
 
     font-size: 17px;
 
-    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.95);
 }
 
+
+/* =====================================================
+   SLIDER DOTS
+===================================================== */
+
+.gallery-slider-dots {
+    position: absolute;
+
+    z-index: 5;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.gallery-dot.active {
+    width: 28px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .gallery-hero {
+        height: clamp(360px, 60vw, 480px);
+    }
+
+    .gallery-hero h1 {
+        font-size: clamp(42px, 8vw, 65px);
+    }
+
+    .gallery-hero p {
+        font-size: 16px;
+
+        max-width: 580px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .gallery-hero {
+        /*
+           FIX: mobile par bhi cover use ho raha hai
+           (upar wale base rule se hi), sirf height
+           thodi taller rakhi taaki content comfortable
+           rahe. object-fit: contain wala override
+           yahan se hata diya gaya hai taaki teeno
+           banners mobile par bhi uniform/full dikhein.
+        */
+        height: clamp(320px, 90vw, 420px);
+    }
+
+    .gallery-hero-content {
+        width: 88%;
+    }
+
+    .gallery-hero h1 {
+        font-size: clamp(38px, 11vw, 52px);
+
+        margin-bottom: 14px;
+    }
+
+    .gallery-hero p {
+        font-size: 14px;
+
+        line-height: 1.6;
+
+        max-width: 100%;
+    }
+
+    .gallery-slider-dots {
+        bottom: 16px;
+    }
+}
+
+/* =====================================================
+   LARGE / FULLSCREEN MONITORS
+   FIX: bahut wide screens (1600px+) par height ko
+   thoda cap kar diya hai taaki banner bahut zyada
+   short/chapta na dikhe aur crop natural lage
+===================================================== */
+
+@media (min-width: 1600px) {
+
+    .gallery-hero {
+        height: 650px;
+    }
+}
 
 /* =====================================================
    INTRO
@@ -538,6 +773,7 @@ img {
     height: 100%;
 
     object-fit: cover;
+    object-position: center;
 
     transition: transform 0.6s ease;
 }
@@ -923,9 +1159,6 @@ img {
         grid-column: span 2;
     }
 
-    /* FIX: this used to say ".footer-container" which does not
-       exist anywhere in the markup/CSS (the actual grid class is
-       ".footer-grid"), so this breakpoint never applied. */
     .footer-grid {
         grid-template-columns:
             repeat(2, 1fr);
@@ -937,7 +1170,6 @@ img {
 /* =====================================================
    MOBILE NAV
 ===================================================== */
-
 @media (max-width: 850px) {
 
     .topbar {
@@ -956,6 +1188,84 @@ img {
 
     .menu-toggle {
         display: flex;
+    }
+
+    #mobileMenu.mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 9999;
+        background: #ffffff;
+        margin: 0;
+        padding: 15px 5%;
+        box-sizing: border-box;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    #mobileMenu.mobile-menu.show {
+        display: block;
+    }
+
+    #mobileMenu.mobile-menu > a {
+        display: block;
+        padding: 14px 5px;
+        color: #26352f;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    #mobileMenu .mobile-services-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 14px 5px;
+        border: 0;
+        background: transparent;
+        color: #26352f;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #mobileMenu .mobile-services {
+        display: none;
+        padding: 5px 0 5px 15px;
+    }
+
+    #mobileMenu .mobile-services.show {
+        display: block;
+    }
+
+    #mobileMenu .mobile-services a {
+        display: block;
+        padding: 10px 5px;
+        color: #55625c;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    #mobileMenu .mobile-appointment {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px 18px;
+        background: #0d7377;
+        color: #ffffff;
+        border-radius: 4px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    header.navbar {
+        position: relative;
     }
 
     .appointment-btn {
@@ -1049,10 +1359,6 @@ img {
         border-bottom: 1px solid #ece8e2;
     }
 
-    .gallery-hero {
-        min-height: 390px;
-    }
-
     .gallery-grid {
         grid-template-columns:
             repeat(2, 1fr);
@@ -1095,10 +1401,6 @@ img {
 
     .brand-logo {
         width: 125px;
-    }
-
-    .gallery-hero {
-        min-height: 350px;
     }
 
     .gallery-hero p {
@@ -1159,8 +1461,6 @@ img {
         justify-content: center;
     }
 
-    /* FIX: same mismatch as above - was ".footer-container",
-       renamed to the class actually used in the markup. */
     .footer-grid {
         grid-template-columns: 1fr;
 
